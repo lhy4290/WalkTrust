@@ -59,3 +59,19 @@ Save `index.html` and open it in a browser to use the page offline. This reposit
 The study uses Taiwan’s National Land Management Agency sidewalk inventory, Taipei City road, facility, school and boundary data, and Taipei Metro entrance records under the [Open Government Data License](https://data.gov.tw/license). The pedestrian network comes from [Overture Maps](https://docs.overturemaps.org/attribution/) (2026-12-16.0). © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The derived network database remains under ODbL.
 
 I set the decision thresholds and research priorities. AI tools assisted with data preparation, analysis code, interface development and testing.
+
+## Working with the public project
+
+The [data catalogue](data/README.md) lists the 16 public input and reference files, their origins and licensing. Some layers were gathered for context or cross-checks. The report does not load the data folder at runtime.
+
+The site ships as one self-contained source file. Use Python 3.10 or later to check the files, inspect the comparison logic or edit the presentation locally. No package installation is required.
+
+```sh
+python tools/report.py check
+python tools/report.py unpack work
+python tools/report.py build work preview.html
+```
+
+Open `preview.html` in a browser. The unpack command creates a new directory with the HTML template, stylesheet, comparison logic and map rendering code. It leaves the research summaries in the template. Both output paths must be new. Without edits the rebuilt page matches the original byte for byte.
+
+The check command verifies file hashes and recomputes the table of passing scenarios from the published outputs. It does not rerun the private research pipeline or reproduce the original simulations.
